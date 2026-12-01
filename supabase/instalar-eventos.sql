@@ -3032,7 +3032,7 @@ do $functions$ declare target record;definition text;begin
  definition:=replace(definition,'case when clube_private.regra_contexto(student,context_id,is_event)=4 then 10*stories+5*questions','case when clube_private.regra_contexto(student,context_id,is_event)=5 then 2*stories+2*questions when clube_private.regra_contexto(student,context_id,is_event)=4 then 10*stories+5*questions');
  definition:=replace(definition,'case when clube_private.regra_contexto(t.aluno_id,coalesce(t.evento_participante_id,t.jornada_id),t.evento_participante_id is not null)=4 then 5::numeric','case when clube_private.regra_contexto(t.aluno_id,coalesce(t.evento_participante_id,t.jornada_id),t.evento_participante_id is not null)=5 then 2::numeric when clube_private.regra_contexto(t.aluno_id,coalesce(t.evento_participante_id,t.jornada_id),t.evento_participante_id is not null)=4 then 5::numeric');
  definition:=replace(definition,'then 10 else 0 end reading','then case when rule=5 then 2 else 10 end else 0 end reading');
- definition:=replace(definition,'=4 then (clube_private.avaliacao_calcular','>=4 then (clube_private.avaliacao_calcular');
+ definition:=replace(definition,')=4 then (clube_private.avaliacao_calcular',')>=4 then (clube_private.avaliacao_calcular');
  definition:=replace(definition,'is not null)=4)','is not null)>=4)');
  definition:=replace(definition,'in(''3'',''4'')','in(''3'',''4'',''5'')');
  execute definition;
