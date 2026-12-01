@@ -1,7 +1,7 @@
 -- Somente leitura; executar depois de 202611030002_pontuacao_oficial.sql.
 -- Decimais periódicos em contextos antigos não são tratados como erro automaticamente.
 select c.aluno_id,c.contexto_id,c.evento,c.nivel,c.pontos,v.regra_pontos,
- case when v.conquista_id is null then 'legado: preservar' when v.regra_pontos=4 then '10 por leitura + 5 por acerto' when v.regra_pontos=3 then 'historico: 20 por história' else 'versão 2: unidades / 3' end origem,
+ case when v.conquista_id is null then 'legado: preservar' when v.regra_pontos=5 then '2 por leitura + 2 por acerto' when v.regra_pontos=4 then '10 por leitura + 5 por acerto' when v.regra_pontos=3 then 'historico: 20 por história' else 'versão 2: unidades / 3' end origem,
  v.historias,v.questoes,v.acertos,v.unidades,
  v.unidades/case when v.regra_pontos>=3 then 1 else 3 end esperado,
  r.valor_unidades/case when v.regra_pontos>=3 then 1 else 3 end moedas,

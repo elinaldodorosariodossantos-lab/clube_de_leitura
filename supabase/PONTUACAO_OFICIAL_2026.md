@@ -1,6 +1,14 @@
 ﻿# Pontuação oficial — Clube da Leitura 2026
 
-## Regra vigente
+## Regra vigente desde 01/12/2026
+
+A vers?o 5 define **2 pontos por hist?ria com leitura conclu?da e 2 pontos por quest?o correta**, nos tr?s n?veis. Erros valem zero. O m?ximo ? `2 ? hist?rias + 2 ? quest?es`. Exemplo: 5 hist?rias e 10 acertos somam 30 pontos.
+
+Aplicar `migrations/202612010001_pontuacao_dois_pontos.sql` ap?s as migra??es anteriores, ou executar o instalador completo atualizado. Contextos j? iniciados e resultados anteriores mant?m sua vers?o; contextos novos ou ainda sem tentativas adotam a vers?o 5. N?o h? rec?lculo de notas, moedas ou certificados antigos.
+
+Valida??o local: `node --test supabase/tests/two-point-scoring.test.mjs` (13 testes aprovados, incluindo hist?ricos v2/v3/v4, ranking, relat?rios e idempot?ncia das recompensas). A migra??o ainda precisa ser aplicada no Supabase remoto.
+
+## Regra anterior (vers?o 4)
 
 Nos três níveis: leitura efetivamente concluída = 10 pontos; acerto = 5; erro = 0. Abrir uma história ou deixar uma questão pendente não concede pontos. O máximo depende da atribuição: 10 × histórias + 5 × questões.
 
